@@ -80,6 +80,8 @@ function sendDiscordAlert(appName, event, restarts) {
   };
 
   const req = https.request(options, res => {
+    // Discard any response body so the agent can reuse the socket.
+    res.resume();
     console.log(`[alert] Discord responded ${res.statusCode} for ${appName}`);
   });
   req.on("error", err => {
